@@ -4,8 +4,6 @@ import { FadeIn } from './ui/FadeIn';
 import { ArrowUpRight } from 'lucide-react';
 
 const Services: React.FC = () => {
-  const MainIcon = SERVICES[0].icon;
-
   return (
     <section id="services" className="py-32">
       <div className="container mx-auto px-4 max-w-[1200px]">
@@ -20,57 +18,56 @@ const Services: React.FC = () => {
           </FadeIn>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[420px]">
-          
-          {/* Main Card - Large */}
-          <div className="lg:col-span-2 row-span-1 md:row-span-2 group relative overflow-hidden rounded-[2rem] glass-card transition-all duration-500">
-            <div className="absolute inset-0 p-10 z-10 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-md flex items-center justify-center mb-6 shadow-sm text-apple-black">
-                   <MainIcon size={24} />
-                </div>
-                <h3 className="text-3xl font-bold text-apple-black mb-3">{SERVICES[0].title}</h3>
-                <p className="text-lg text-apple-gray max-w-md leading-relaxed">{SERVICES[0].description}</p>
-              </div>
-              
-              <div className="flex items-center text-apple-black font-semibold opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0">
-                <span>了解更多</span>
-                <ArrowUpRight className="ml-2 w-4 h-4" />
-              </div>
-            </div>
+        {/* Updated Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {SERVICES.map((service, index) => {
+            // First item (Digital Products) spans 2 columns on medium+ screens
+            const isLarge = index === 0;
             
-            <img 
-              src={SERVICES[0].image} 
-              alt={SERVICES[0].title}
-              className="absolute right-[-10%] bottom-[-10%] w-[80%] h-[80%] object-contain object-bottom transform translate-y-10 group-hover:translate-y-0 group-hover:scale-105 transition-transform duration-700 ease-out opacity-90"
-            />
-          </div>
+            return (
+              <FadeIn 
+                key={index} 
+                delay={`${index * 100}ms`}
+                className={`${isLarge ? 'md:col-span-2' : 'col-span-1'}`}
+              >
+                <div className="group relative overflow-hidden rounded-[2.5rem] glass-card flex flex-col h-[520px] hover:shadow-2xl transition-all duration-500 border border-white/60 bg-white/40">
+                  
+                  {/* Top: Text Content */}
+                  <div className="p-10 flex-grow flex flex-col relative z-20">
+                    <div className="w-14 h-14 rounded-2xl bg-white/80 backdrop-blur-xl flex items-center justify-center mb-6 shadow-sm text-apple-black group-hover:scale-110 transition-transform duration-300">
+                       <service.icon size={28} />
+                    </div>
+                    
+                    <h3 className="text-3xl font-bold text-apple-black mb-4 tracking-tight">
+                      {service.title}
+                    </h3>
+                    
+                    <p className="text-apple-gray text-base leading-relaxed max-w-md">
+                      {service.description}
+                    </p>
 
-          {/* Secondary Cards */}
-          {SERVICES.slice(1).map((service, index) => (
-            <div 
-              key={index}
-              className={`group relative overflow-hidden rounded-[2rem] glass-card transition-all duration-500 ${index === 2 ? 'md:col-span-2 lg:col-span-1' : ''}`}
-            >
-               <div className="absolute inset-0 p-8 z-10 flex flex-col h-full">
-                <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mb-4 text-apple-black">
-                   <service.icon size={20} />
+                    {isLarge && (
+                       <div className="mt-auto inline-flex items-center text-apple-blue font-semibold opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0 pt-4">
+                          了解更多解决方案 <ArrowUpRight className="ml-2 w-5 h-5" />
+                       </div>
+                    )}
+                  </div>
+
+                  {/* Bottom: Image Section (Full Width, Fixed Height) */}
+                  <div className={`w-full relative overflow-hidden shrink-0 ${isLarge ? 'h-[240px]' : 'h-[220px]'}`}>
+                     {/* Subtle overlay to ensure image blends nicely if it's too bright */}
+                     <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                     
+                     <img 
+                       src={service.image} 
+                       alt={service.title}
+                       className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                     />
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-apple-black mb-2">{service.title}</h3>
-                <p className="text-apple-gray text-sm leading-relaxed mb-4">{service.description}</p>
-              </div>
-              
-              {/* Subtle gradient overlay instead of heavy image */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-blue-50/30"></div>
-              
-              <img 
-                src={service.image} 
-                className="absolute -bottom-4 -right-4 w-40 h-40 object-cover rounded-xl shadow-lg transform rotate-[-5deg] group-hover:rotate-0 group-hover:scale-110 transition-all duration-500 opacity-80" 
-                alt=""
-              />
-            </div>
-          ))}
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>

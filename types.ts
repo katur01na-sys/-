@@ -23,3 +23,10 @@ export interface NavItem {
   label: string;
   href: string;
 }
+
+export interface PricingItem {
+  model: string;
+  name: string;
+  material: string;
+  price: string;
+}

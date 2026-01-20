@@ -1,5 +1,5 @@
-import { Lock, Zap, Settings, ShieldCheck } from 'lucide-react';
-import { CompanyContact, CompanyStats, ServiceItem, NavItem } from './types';
+import { Lock, Zap, Settings, ShieldCheck, Cpu } from 'lucide-react';
+import { CompanyContact, CompanyStats, ServiceItem, NavItem, PricingItem } from './types';
 
 export const COMPANY_NAME = "上海德诗英电器有限公司";
 export const COMPANY_NAME_EN = "Shanghai Deshiying Electric Co., Ltd.";
@@ -18,18 +18,20 @@ export const CONTACT: CompanyContact = {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "首页", href: "#home" },
-  { label: "关于我们", href: "#about" },
   { label: "主营业务", href: "#services" },
-  { label: "联系我们", href: "#contact" },
+  { label: "产品报价", href: "#pricing" },
+  { label: "商业合作", href: "#cooperation" },
+  { label: "人才招募", href: "#careers" },
+  { label: "关于我们", href: "#about" },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    title: "机柜门锁",
-    description: "高品质工业机柜门锁，提供安全可靠的防护解决方案。适用于各种电力机柜、服务器机柜及工业控制箱。",
-    icon: Lock,
-    // High-tech server rack/lock mechanism close-up
-    image: "https://images.unsplash.com/photo-1558494949-ef526b0042a0?auto=format&fit=crop&q=80&w=800" 
+    title: "数字化产品",
+    description: "提供先进的工业物联网(IIoT)解决方案与数字化监控面板，实现设备远程管理与数据可视化。",
+    icon: Cpu,
+    // High-tech digital interface/dashboard image
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" 
   },
   {
     title: "电子器械",
@@ -51,5 +53,38 @@ export const SERVICES: ServiceItem[] = [
     icon: ShieldCheck,
     // Engineering blueprint/design aesthetic
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800"
+  }
+];
+
+export const PRICING_ITEMS: PricingItem[] = [
+  {
+    model: "MS705-3",
+    name: "工业三角转舌锁",
+    material: "锌合金/亮铬",
+    price: "¥ 8.50"
+  },
+  {
+    model: "MS301-1",
+    name: "重型平面把手锁",
+    material: "锌合金/亚光黑",
+    price: "¥ 22.00"
+  },
+  {
+    model: "LS-505",
+    name: "连杆天地锁",
+    material: "碳钢/镀锌",
+    price: "¥ 18.00"
+  },
+  {
+    model: "MS816-1",
+    name: "通用旋钮锁",
+    material: "黑色喷塑",
+    price: "¥ 12.50"
+  },
+  {
+    model: "MS401",
+    name: "机柜圆柱锁",
+    material: "铜芯/不锈钢",
+    price: "¥ 15.00"
   }
 ];

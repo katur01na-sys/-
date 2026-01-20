@@ -28,7 +28,7 @@ const Footer: React.FC = () => {
              <ul className="space-y-2">
                <li>13917342858</li>
                <li>257870817@qq.com</li>
-               <li>上海市普陀区</li>
+               <li>上海市黄浦区</li>
              </ul>
            </div>
         </div>
